@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Exam Results</h1>
+
+    <h2>Students</h2>
+    <div id="students-container"></div>
+    <form id="add-student-form">
+        <h3>Add Student</h3>
+        <input type="text" id="student-name" placeholder="Name" required>
+        <input type="email" id="student-email" placeholder="Email" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Courses</h2>
+    <div id="courses-container"></div>
+    <form id="add-course-form">
+        <h3>Add Course</h3>
+        <input type="text" id="course-name" placeholder="Name" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Results</h2>
+    <div id="results-container"></div>
+    <form id="add-result-form">
+        <h3>Add Result</h3>
+        <select id="result-student" required></select>
+        <select id="result-course" required></select>
+        <input type="number" id="result-score" placeholder="Score" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

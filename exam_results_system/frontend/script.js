@@ -25,7 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     option.textContent = item.name;
                     studentSelect.appendChild(option);
                 });
-            });
+            })
+            .catch(error => console.error('Error fetching students:', error));
     }
 
     function fetchAndDisplayCourses() {
@@ -45,7 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     option.textContent = item.name;
                     courseSelect.appendChild(option);
                 });
-            });
+            })
+            .catch(error => console.error('Error fetching courses:', error));
     }
 
     function fetchAndDisplayResults() {
@@ -59,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.innerHTML = `<h3>${item.student_name} - ${item.course_name}</h3><p>Score: ${item.score}</p>`;
                     resultsContainer.appendChild(card);
                 });
-            });
+            })
+            .catch(error => console.error('Error fetching results:', error));
     }
 
     document.getElementById('add-student-form').addEventListener('submit', event => {
@@ -73,7 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }).then(() => {
             fetchAndDisplayStudents();
             document.getElementById('add-student-form').reset();
-        });
+        })
+        .catch(error => console.error('Error adding student:', error));
     });
 
     document.getElementById('add-course-form').addEventListener('submit', event => {
@@ -86,7 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }).then(() => {
             fetchAndDisplayCourses();
             document.getElementById('add-course-form').reset();
-        });
+        })
+        .catch(error => console.error('Error adding course:', error));
     });
 
     document.getElementById('add-result-form').addEventListener('submit', event => {
@@ -101,7 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }).then(() => {
             fetchAndDisplayResults();
             document.getElementById('add-result-form').reset();
-        });
+        })
+        .catch(error => console.error('Error adding result:', error));
     });
 
     fetchAndDisplayStudents();
